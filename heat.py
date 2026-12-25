@@ -5,24 +5,24 @@ starting temperature u(x, 0) = sin(pi * x).
 Exact answer: u(x, t) = exp(-alpha * pi**2 * t) * sin(pi * x)
 
 Usage:
-    python3 heat.py                                   # r = 0.4, T = 0.1
-    python3 heat.py 0.6 0.03 unstable_result.png      # r, final time, file name
+    python3 heat.py                                  
+    python3 heat.py 0.6 0.03 unstable_result.png     
 """
 import sys
 import numpy as np
 import matplotlib
-matplotlib.use("Agg")  # save pictures to files, no window needed
+matplotlib.use("Agg")  
 import matplotlib.pyplot as plt
 
 r = float(sys.argv[1]) if len(sys.argv) > 1 else 0.4
 T = float(sys.argv[2]) if len(sys.argv) > 2 else 0.1
 filename = sys.argv[3] if len(sys.argv) > 3 else "explicit_result.png"
 
-alpha = 1.0          # how fast heat spreads
-L = 1.0              # length of the rod
-nx = 51              # number of grid points
+alpha = 1.0          
+L = 1.0              
+nx = 51            
 
-dx = L / (nx - 1)    # distance between grid points
+dx = L / (nx - 1)    
 x = np.linspace(0, L, nx)
 
 
@@ -36,8 +36,8 @@ for n in range(nt):
     u_new = u.copy()
     # new value = old value + r * (left - 2*centre + right)
     u_new[1:-1] = u[1:-1] + r * (u[2:] - 2 * u[1:-1] + u[:-2])
-    u_new[0] = 0.0   # left end stays at 0
-    u_new[-1] = 0.0  # right end stays at 0
+    u_new[0] = 0.0   
+    u_new[-1] = 0.0  
     u = u_new
 
 t_final = nt * dt
