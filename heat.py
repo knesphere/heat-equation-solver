@@ -14,7 +14,6 @@ import matplotlib
 matplotlib.use("Agg")  # save pictures to files, no window needed
 import matplotlib.pyplot as plt
 
-# Settings you can change from the command line
 r = float(sys.argv[1]) if len(sys.argv) > 1 else 0.4
 T = float(sys.argv[2]) if len(sys.argv) > 2 else 0.1
 filename = sys.argv[3] if len(sys.argv) > 3 else "explicit_result.png"
@@ -26,15 +25,13 @@ nx = 51              # number of grid points
 dx = L / (nx - 1)    # distance between grid points
 x = np.linspace(0, L, nx)
 
-# r = alpha*dt/dx^2 must be <= 0.5 for the explicit method to be stable
+
 dt = r * dx**2 / alpha
 nt = int(round(T / dt))
 print(f"dx={dx:.4f}, dt={dt:.6f}, steps={nt}, r={r:.2f}")
 
-# Starting temperature
 u = np.sin(np.pi * x)
 
-# Move forward in time, one small step at a time
 for n in range(nt):
     u_new = u.copy()
     # new value = old value + r * (left - 2*centre + right)
@@ -43,7 +40,6 @@ for n in range(nt):
     u_new[-1] = 0.0  # right end stays at 0
     u = u_new
 
-# Compare with the exact answer
 t_final = nt * dt
 u_exact = np.exp(-alpha * np.pi**2 * t_final) * np.sin(np.pi * x)
 error = np.max(np.abs(u - u_exact))
